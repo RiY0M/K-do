@@ -73,7 +73,7 @@ export default function CheckLine({
         <TakeList users={takenBy} />
       }
 
-      <IconInlineText className="checkline-row" style={styles.isChecked}>
+      <IconInlineText style={styles.isChecked}>
         {dragHandle && <span className="icon-slot">{dragHandle}</span>}
 
         <span className="icon-slot">

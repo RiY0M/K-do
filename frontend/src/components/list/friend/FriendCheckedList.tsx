@@ -26,7 +26,7 @@ export default function FriendCheckedList({
 
   return (
     <FullAccordion
-      label="Éléments cochés"
+      label="Éléments pris"
       defaultOpening={true}
       // Only the free gifts I created and checked: authorId is only sent on mine
       leading={

@@ -274,7 +274,12 @@ export class ListService {
 
             // My own surprise ideas: no markers, I made the changes
             return item.authorId === userId
-                ? { ...toKdoDto(item), authorId: item.authorId, author }
+                ? {
+                    ...toKdoDto(item),
+                    takenBy: takenBy.get(item.id) ?? [],
+                    author,
+                    authorId: item.authorId,
+                }
                 : {
                       ...toKdoDto(item),
                       takenBy: takenBy.get(item.id) ?? [],
