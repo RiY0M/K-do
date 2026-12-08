@@ -19,3 +19,4 @@ export const useOptionalUrl = () => {
 }
 
 export const toUrlParam = (url: string) => url ? `/${encodeURIComponent(url)}` : "";
+export const defaultRedirectAfterLoginRegister = "/list";

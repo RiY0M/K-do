@@ -16,7 +16,7 @@ export default function RegisterSection() {
       name: name,
       email: email,
       password: password,
-    }, url || "/");
+    }, url);
   };
 
   return (

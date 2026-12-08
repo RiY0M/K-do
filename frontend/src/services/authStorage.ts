@@ -1,6 +1,7 @@
 import { AuthPayload } from "../interfaces/AuthPayload";
 import { User } from "../interfaces/User";
 import { login, register } from "./api/auth";
+import { defaultRedirectAfterLoginRegister } from "./utils";
 
 const TOKEN_KEY = "kdo_token";
 const USER_KEY = "kdo_user";
@@ -56,16 +57,17 @@ export function isAuthenticated(): boolean {
 
 // Full page loads (rather than the Navigation API, which isn't available in
 // every browser) so that App re-reads the session and shows the right routes.
-export async function loginAndSaveSession(credentials: AuthPayload, redirectUrl: string = "/list") {
+export async function loginAndSaveSession(credentials: AuthPayload, redirectUrl?: string) {
+
   const user = await login(credentials);
   saveSession(user);
-  window.location.assign(redirectUrl);
+  window.location.assign(redirectUrl ? redirectUrl : defaultRedirectAfterLoginRegister);
 }
 
-export async function registerAndSaveSession(credentials: AuthPayload, redirectUrl: string = "/list") {
+export async function registerAndSaveSession(credentials: AuthPayload, redirectUrl?: string) {
   const user = await register(credentials);
   saveSession(user);
-  window.location.assign(redirectUrl);
+  window.location.assign(redirectUrl ? redirectUrl : defaultRedirectAfterLoginRegister);
 }
 
 export function logout(): void {

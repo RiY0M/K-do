@@ -1,9 +1,10 @@
 {
   "name": "K-do",
   "private": true,
-  "version": "1.0.7",
+  "version": "1.0.8",
   "author": {
-    "name": "R!Y0M"
+    "name": "R!Y0M",
+    "contact": ""
   },
   "type": "module",
   "engines": {

@@ -1,8 +1,9 @@
 {
   "name": "fastify-backend",
-  "version": "1.0.5",
+  "version": "1.0.8",
   "author": {
-    "name": "R!Y0M"
+    "name": "R!Y0M",
+    "contact": ""
   },
   "main": "src/server.ts",
   "type": "module",

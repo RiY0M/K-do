@@ -1,17 +1,13 @@
 import { ReactNode, useRef, useState } from "react";
 import NoStyleButton from "../buttons/NoStyleButton";
 import XMarkSvg from "../../assets/svgs/XMarkSvg";
-import Checkbox from "../inputs/Checkbox";
 import InvisibleTypingInput from "../inputs/InvisibleTypingInput";
 import { Kdo, KdoUpdate } from "../../interfaces/Kdo";
 import { checkMyKdo, deleteKdo, updateKdoLabel } from "../../services/api/kdos";
-import IconInlineText from "../statics/IconInlineText";
 import LinkSvg from "../../assets/svgs/LinkSvg";
-import LinksModal from "../modals/LinksModal";
 import { CSS } from "../../services/utils";
-import VolontaryKdo from "./friend/VoluntaryKdo";
+import CheckLine from "./CheckLine";
 // import Markdown from "../Markdown"; // TODO markdown: put back later
-import { checkLineRow, iconSlot } from "./checkLineStyles";
 
 interface Props {
   kdo: Kdo;
@@ -31,9 +27,8 @@ export default function EditableCheckLine({
   onDelete,
 }: Readonly<Props>) {
   const [isFocused, setIsFocused] = useState(autoFocus);
-  const [isLinksOpen, setIsLinksOpen] = useState(false);
+  const [isLinksModalOpen, setIsLinksModalOpen] = useState(false);
   const timeout = useRef<number | undefined>(undefined);
-  const isChecked = kdo.isChecked ?? false;
   const linkCount = kdo.links?.length ?? 0;
 
   const updateCheck = async (checkStatus: boolean) => {
@@ -69,10 +64,6 @@ export default function EditableCheckLine({
 
 
   const styles: CSS = {
-    isChecked: {
-      ...checkLineRow,
-      textDecoration: isChecked ? "line-through" : "",
-    },
     isFocused: {
       visibility: isFocused ? "visible" : "hidden"
     },
@@ -83,50 +74,41 @@ export default function EditableCheckLine({
   };
 
   return (
-    <div className="sm-gap">
-      {kdo.author && kdo.author.id !== listAuthorId &&
-        <VolontaryKdo user={kdo.author!} />
-      }
-      <IconInlineText style={styles.isChecked}>
-        {dragHandle && <span style={iconSlot}>{dragHandle}</span>}
-        <span style={iconSlot}>
-          <Checkbox name={`check-${kdo.id}`} checked={isChecked} setChecked={updateCheck} />
-        </span>
+    <CheckLine
+      kdo={kdo}
+      listAuthorId={listAuthorId}
+      dragHandle={dragHandle}
+      isLinksModalOpen={isLinksModalOpen}
+      editable
+      setIsLinksModalOpen={setIsLinksModalOpen}
+      updateCheck={updateCheck}
+      onUpdate={onUpdate}
+    >
+      <InvisibleTypingInput
+        name={`kdo-${kdo.id}`}
+        value={kdo.label}
+        setValue={updateText}
+        autoFocus={autoFocus}
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)}
+      />
 
-        <InvisibleTypingInput
-          name={`kdo-${kdo.id}`}
-          value={kdo.label}
-          setValue={updateText}
-          autoFocus={autoFocus}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-        />
+      <span className="icon-slot">
+        <NoStyleButton onClick={handleDelete} onMouseDown={(e) => e.preventDefault()} style={styles.isFocused} title="Supprimer">
+          <XMarkSvg />
+        </NoStyleButton>
+      </span>
 
-        <span style={iconSlot}>
-          <NoStyleButton onClick={handleDelete} onMouseDown={(e) => e.preventDefault()} style={styles.isFocused} title="Supprimer">
-            <XMarkSvg />
-          </NoStyleButton>
-        </span>
-
-        <span style={iconSlot}>
-          <NoStyleButton
-            onClick={() => setIsLinksOpen(true)}
-            onMouseDown={(e) => e.preventDefault()}
-            style={styles.linkButton}
-            title={linkCount > 0 ? `Liens (${linkCount})` : "Ajouter un lien"}
-          >
-            <LinkSvg />
-          </NoStyleButton>
-        </span>
-
-        <LinksModal
-          kdo={kdo}
-          editable
-          open={isLinksOpen}
-          onClose={() => setIsLinksOpen(false)}
-          onUpdate={onUpdate}
-        />
-      </IconInlineText>
-    </div>
+      <span className="icon-slot">
+        <NoStyleButton
+          onClick={() => setIsLinksModalOpen(true)}
+          onMouseDown={(e) => e.preventDefault()}
+          style={styles.linkButton}
+          title={linkCount > 0 ? `Liens (${linkCount})` : "Ajouter un lien"}
+        >
+          <LinkSvg />
+        </NoStyleButton>
+      </span>
+    </CheckLine>
   );
 }

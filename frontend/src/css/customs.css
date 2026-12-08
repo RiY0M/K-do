@@ -25,6 +25,11 @@
   align-items: center;
 }
 
+.checkline-row {
+  /* Every slot spans the row's height... */
+  align-items: stretch;
+}
+
 .flex {
   display: flex;
 }
@@ -35,6 +40,14 @@
 
 .flex-start {
   justify-content: flex-start;
+}
+
+.icon-slot {
+  display: "flex";
+  align-items: "center";
+  flex-shrink: 0;
+  /* ...but never more than two lines: its icon is centered on those */
+  max-height: "2lh",
 }
 
 .important {

@@ -9,5 +9,6 @@ export default defineConfig({
     __APP_NAME__: JSON.stringify(packageJson.name),
     __APP_VERSION__: JSON.stringify(packageJson.version),
     __AUTHOR_NAME__: JSON.stringify(packageJson.author.name),
+    __AUTHOR_CONTACT__: JSON.stringify(packageJson.author.contact),
   },
 })

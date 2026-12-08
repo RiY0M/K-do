@@ -1,18 +1,12 @@
 import { CSS } from "../../../services/utils";
 import { Kdo, KdoUpdate } from "../../../interfaces/Kdo";
-import TakeList from "./TakeList";
-import Checkbox from "../../inputs/Checkbox";
-import IconInlineText from "../../statics/IconInlineText";
 import { checkFriendKdo } from "../../../services/api/kdos";
 import { getCurrentUser } from "../../../services/authStorage";
 import { useState } from "react";
 import NoStyleButton from "../../buttons/NoStyleButton";
 import LinkSvg from "../../../assets/svgs/LinkSvg";
-import LinksModal from "../../modals/LinksModal";
-import VolontaryKdo from "./VoluntaryKdo";
-import KdoNewsTag from "./KdoNewsTag";
+import CheckLine from "../CheckLine";
 // import Markdown from "../../Markdown"; // TODO markdown: put back later
-import { checkLineRow, iconSlot } from "../checkLineStyles";
 
 interface Props {
   kdo: Kdo;
@@ -27,11 +21,7 @@ export default function FriendCheckLine({
 }: Readonly<Props>) {
   const user = getCurrentUser();
   const takenBy = kdo.takenBy ?? [];
-  const isChecked = takenBy.some((friend) => friend.id === user?.id);
-  // One of the list owner's own wishes that they checked themselves: shown
-  // checked, and can't be reserved anymore
-  const isCheckedByOwner = !!kdo.isChecked && kdo.author?.id === listAuthorId;
-  const [isLinksOpen, setIsLinksOpen] = useState(false);
+  const [isLinksModalOpen, setIsLinksModalOpen] = useState(false);
   const linkCount = kdo.links?.length ?? 0;
 
   const updateCheck = async (checkStatus: boolean) => {
@@ -60,55 +50,29 @@ export default function FriendCheckLine({
       whiteSpace: "pre-wrap",
       overflowWrap: "anywhere",
     },
-    isChecked: {
-      ...checkLineRow,
-      textDecoration: isChecked || isCheckedByOwner ? "line-through" : "",
-    }
   };
 
   return (
-    <div className="sm-gap">
-      {kdo.news &&
-        <KdoNewsTag news={kdo.news} />
-      }
-      {kdo.author && kdo.author.id !== listAuthorId &&
-        <VolontaryKdo user={kdo.author!} />
-      }
-      {takenBy.length > 0 &&
-        <TakeList users={takenBy} />
-      }
+    <CheckLine
+      kdo={kdo}
+      listAuthorId={listAuthorId}
+      isLinksModalOpen={isLinksModalOpen}
+      setIsLinksModalOpen={setIsLinksModalOpen}
+      updateCheck={updateCheck}
+      onUpdate={onUpdate}
+    >
+      <span style={styles.span}>
+        {kdo.label}
+        {/* <Markdown text={kdo.label} /> */}
+      </span>
 
-      <IconInlineText style={styles.isChecked}>
-        <span style={iconSlot}>
-          <Checkbox
-            name={`check-${kdo.id}`}
-            checked={isChecked || isCheckedByOwner}
-            disabled={isCheckedByOwner}
-            setChecked={updateCheck}
-          />
+      {linkCount > 0 &&
+        <span className="icon-slot">
+          <NoStyleButton onClick={() => setIsLinksModalOpen(true)} title={`Liens (${linkCount})`}>
+            <LinkSvg />
+          </NoStyleButton>
         </span>
-        <span style={styles.span}>
-          {kdo.label}
-          {/* <Markdown text={kdo.label} /> */}
-        </span>
-
-        {linkCount > 0 &&
-          <>
-            <span style={iconSlot}>
-              <NoStyleButton onClick={() => setIsLinksOpen(true)} title={`Liens (${linkCount})`}>
-                <LinkSvg />
-              </NoStyleButton>
-            </span>
-
-            <LinksModal
-              kdo={kdo}
-              editable={false}
-              open={isLinksOpen}
-              onClose={() => setIsLinksOpen(false)}
-            />
-          </>
-        }
-      </IconInlineText>
-    </div>
+      }
+    </CheckLine>
   );
 }

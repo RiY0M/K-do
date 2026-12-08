@@ -1,5 +1,5 @@
 import FriendFullListSection from "../components/sections/specific/FriendFullListSection";
-import MyListRedirect from "../components/navigation/redirects/MyListRedirect";
+import BackLink from "../components/navigation/redirects/BackLink";
 import { lgSectionIdealWidth } from "../services/utils";
 import Page from "./Page";
 import { getUsername } from "../services/api/users";
@@ -26,7 +26,7 @@ export default function FriendList() {
       idealWidthPortrait={lgSectionIdealWidth}
     >
       <NavLink soloButton reverseDirection={reverseButtons}>
-        <MyListRedirect reverseDirection={reverseButtons} />
+        <BackLink reverseDirection />
       </NavLink>
       <FriendFullListSection username={username} />
     </Page >

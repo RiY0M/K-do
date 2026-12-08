@@ -160,11 +160,16 @@ export class ListService {
             orderBy: { position: 'asc' },
             include: kdoLinksInclude,
         });
+        const itemsMap = items.map((item) => ({ ...toKdoDto(item), authorId: item.authorId }))
 
-        return this.buildListDetail(
-            list,
-            items.map((item) => ({ ...toKdoDto(item), authorId: item.authorId }))
-        );
+        return {
+            id: list.id,
+            label: list.label,
+            description: list.description ?? '',
+            position: list.position,
+            uncheckedKdos: itemsMap.filter((item) => !item.isChecked),
+            checkedKdos: itemsMap.filter((item) => item.isChecked),
+        };
     }
 
     /**
@@ -213,6 +218,7 @@ export class ListService {
         const friendItems = await this.prisma.kDo.findMany({
             where: {
                 authorId: friendId,
+                isChecked: false,
                 recipientId: null,
                 deletedAt: null,
                 listKDos: { some: { listId: { in: sharedListIds } } },
@@ -276,8 +282,16 @@ export class ListService {
                       news: getItemNews(item, since, settings, newlyTakenIds.has(item.id)),
                   };
         });
-
-        return { ...this.buildListDetail(listMeta, allItems), deletedKdos };
+        
+        return {
+            id: listMeta.id,
+            label: listMeta.label,
+            description: listMeta.description ?? '',
+            position: listMeta.position,
+            uncheckedKdos: allItems.filter((item) => (item.takenBy?.length ?? 0) === 0),
+            checkedKdos: allItems.filter((item) => (item.takenBy?.length ?? 0) > 0),
+            deletedKdos,
+        };
     }
 
     /** Who reserved each of the given items, keyed by item id. */
@@ -304,17 +318,6 @@ export class ListService {
         }
 
         return result;
-    }
-
-    private buildListDetail(list: ListMeta, items: KdoDto[]): ListDetailDto {
-        return {
-            id: list.id,
-            label: list.label,
-            description: list.description ?? '',
-            position: list.position,
-            uncheckedKdos: items.filter((item) => !item.isChecked),
-            checkedKdos: items.filter((item) => item.isChecked),
-        };
     }
 
     private toListSummary(

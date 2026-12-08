@@ -16,7 +16,7 @@ export default function LoginSection() {
     await loginAndSaveSession({
       name: name,
       password: password,
-    }, url || "/");
+    }, url);
   };
 
   return (

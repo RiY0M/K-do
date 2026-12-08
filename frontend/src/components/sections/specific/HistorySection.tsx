@@ -22,14 +22,14 @@ export default function HistorySection() {
           L'organisation des listes de cadeaux était assez cahotique, tout le monde n'avait pas les listes de tout le monde et personne ne savait vraiment qui avait pris quoi.
           On retrouve en fait les problématiques principales auquelles on peut s'attendre lorsqu'on n'utilise pas mon site et auxquelles il répond plutôt bien.
         </GigachadDialogBubble>
-        <GigachadDialogBubble>
-          De là mon père m'a fait la remarque devant tout le monde à table que puisque j'étais développeur, je pouvais faire un site pour mieux organiser les listes de tout le monde.
-          Pris en sandwitch comme du fois gras entre deux toasts
-          {" "}<span className="semi-hidden-text">
-            (et étant tout de même d'accord avec lui au préalable puisque j'avais eu l'idée avant)
-          </span>{" "}
-          je n'ai eu le choix d'accepter.
-        </GigachadDialogBubble>
+        <div className="no-gap">
+          <GigachadDialogBubble>
+            De là mon père m'a fait la remarque devant tout le monde à table que puisque j'étais développeur, je pouvais faire un site pour mieux organiser les listes de tout le monde.
+            Pris en sandwitch comme du fois gras entre deux toasts
+            je n'ai eu le choix d'accepter.
+          </GigachadDialogBubble>
+          <span className="semi-hidden-text">J'étais tout de même d'accord avec lui au préalable puisque j'avais eu l'idée avant</span>
+        </div>
 
         <div className="no-gap">
           <CancanDialogBubble>Pourquoi t'as choisi les fleurs cancans&nbsp;?</CancanDialogBubble>
@@ -45,9 +45,10 @@ export default function HistorySection() {
         </div>
 
         <CancanDialogBubble>Comment tu fais pour gagner de l'argent avec le site&nbsp;?</CancanDialogBubble>
-        <GigachadDialogBubble>
-          Tu n'es pas le premier à me poser la question, plusieurs personnes m'ont fait remarqué que je pourrais intégrer un système d'abonnement pour ce site.
-          {" "}<span className="semi-hidden-text">Qui en terme technique est plus une application web mais passons.</span></GigachadDialogBubble>
+        <div className="no-gap">
+          <GigachadDialogBubble>Tu n'es pas le premier à me poser la question, plusieurs personnes m'ont fait remarqué que je pourrais intégrer un système d'abonnement pour ce site.</GigachadDialogBubble>
+          <span className="semi-hidden-text">Qui en terme technique est plus une application web mais passons.</span>
+        </div>
         <GigachadDialogBubble>Je n'y suis pas opposé mais se pose un problème majeur au-delà de la technique&nbsp;: qu'est-ce que je fais payer&nbsp;?</GigachadDialogBubble>
         <GigachadDialogBubble>
           Certains pourraient me dire que je fais payer l'entrée avec un essai gratuit, mais faire ça c'est une porte ouverte au piratage.
@@ -60,6 +61,26 @@ export default function HistorySection() {
           Rajouter un moyen de paiment c'est aussi maintenir et sécuriser une fonctionnalité supplémentaire, devenir une cible plus importante pour les pirates, monter une auto-entreprise avec les démarches administratives qui vont avec...
           Que de choses qui ne me plaisent guère, mais l'avenir est incertain donc restons à l'affût&nbsp;!
         </GigachadDialogBubble>
+
+        <CancanDialogBubble>Et t'as pensé à mettre des pubs&nbsp;?</CancanDialogBubble>
+        <GigachadDialogBubble>
+          Oui, mais qui a envie de voir des pubs apparaître partout sur le site&nbsp;?
+          Certainement pas vous, et encore moins moi.
+        </GigachadDialogBubble>
+        <GigachadDialogBubble>
+          D'autant plus que les pubs ne rapportent pas beaucoup et apportent un côté "cheap" au site que je cherche à éviter.
+          Donc les pubs c'est non, pour le confort de tous.
+        </GigachadDialogBubble>
+
+        <CancanDialogBubble>Tu peux pas faire un Tipeee ou mettre une plateforme de financement&nbsp;?</CancanDialogBubble>
+        <div className="no-gap">
+          <GigachadDialogBubble>
+            C'est toujours de l'ordre du techniquement possible, mais j'aurais l'impression de mendier et je ne veux y recourir qu'en dernier recours.
+            Je préfère donner une contrepartie appropriée quand quelqu'un donne de l'argent.
+          </GigachadDialogBubble>
+          <span className="semi-hidden-text">D'autant plus que ça incite les gens à passer à la caisse...</span>
+          <GigachadDialogBubble>Un problème qui se pose est que sur les plateformes du genre, je dois être actif régulièrement et proposer de nouvelles choses ce qui peut être bénéfique mais pourrait vite me rendre dépendant...</GigachadDialogBubble>
+        </div>
       </div>
     </section>
   );
